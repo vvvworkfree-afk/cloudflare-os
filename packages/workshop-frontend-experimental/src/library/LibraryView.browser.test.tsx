@@ -4,7 +4,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import type { BlueprintOutput, OutputSummary } from '@gadgets/workshop-shared/api'
-import { matchesSearch, useListView } from '@gadgets/ui'
+import { useListView } from '@gadgets/ui'
 import { automationList, type ListedAutomation } from '@/automations/automationList'
 import '@/styles.css'
 import { libraryList } from './libraryList'
@@ -117,11 +117,6 @@ const Harness = ({
     enabled: each.hook.enabled,
   })
 
-  const searching = searchValue.trim() !== ''
-  const automationSearchMatchCount = searching
-    ? automations.filter((item) => matchesSearch(automationsSpec.searchText(item), searchValue)).length
-    : 0
-
   return (
     <LibraryView
       tab={tab}
@@ -149,7 +144,6 @@ const Harness = ({
           label,
           rows: entries.map(({ value }) => ({ key: value.key, row: automationRowOf(value) })),
         })),
-        searchMatchCount: automationSearchMatchCount,
         controls: automationsList.controls,
         onShowAll: () => {
           automationsList.showAll()
