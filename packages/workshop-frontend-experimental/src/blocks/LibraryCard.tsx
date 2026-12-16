@@ -63,7 +63,7 @@ export const LibraryCard = ({ title, kind, icon, variant = 'tile', workspace, st
   const [menuOpen, setMenuOpen] = useState(false)
   const { onRename } = more ?? {}
   const editing = renaming && onRename !== undefined
-  const accessibleName = [title, workspace.title, waiting > 0 ? `${waiting} waiting` : undefined].filter(Boolean).join(', ')
+  const accessibleName = [title, kind, workspace.title, waiting > 0 ? `${waiting} waiting` : undefined].filter(Boolean).join(', ')
   const fullTitle = workspace.title ? `${title} — ${workspace.title}` : title
   const menuItems = { href, ...more, onRename: onRename && (() => setRenaming(true)), sidebar, star: { starred, onStarredChange } }
 
