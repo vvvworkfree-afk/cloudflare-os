@@ -33,7 +33,7 @@
     "types": ["node", "@cloudflare/workers-types/experimental"],
     "noEmit": true
   },
-  "files": [],
+  "files": ["types/workers-restore.d.ts"],
   "include": [
     "blueprints/*/__tests__/**/server.test.ts",
     "blueprints/*/__tests__/**/*.server.test.ts",

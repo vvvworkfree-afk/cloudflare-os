@@ -1,0 +1,30 @@
+{
+  "blueprintId": "format.octopus-inbox",
+  "title": "Octopus Inbox Doc",
+  "description": "A document that receives verified artifacts from Octopus OS. Each arrives in an approval panel and joins the document only after a person approves it.",
+  "output": {
+    "id": "octopus-document",
+    "noun": "Octopus Doc",
+    "plural": "Octopus Docs",
+    "icon": "fileText"
+  },
+  "author": {
+    "type": "user",
+    "name": "Cloudflare",
+    "id": "agent@cloudflare.com"
+  },
+  "revision": 1,
+  "created": "2026-12-17T00:00:00.000Z",
+  "version": 1,
+  "lastUpdated": "2026-12-17T00:00:00.000Z",
+  "bindings": {
+    "OCTOPUS": {
+      "type": "gatekeeper",
+      "gatekeeperName": "octopus",
+      "resourceTypeId": "octopus.inbox",
+      "typeUrlPattern": "octopus://inbox",
+      "title": "Octopus OS deliveries",
+      "description": "Connect the Octopus OS gatekeeper, then enable the hook that delivers into this document."
+    }
+  }
+}

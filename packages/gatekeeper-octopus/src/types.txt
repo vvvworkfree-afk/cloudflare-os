@@ -1,0 +1,23 @@
+/** A delivery Octopus OS pushed, as the Gadget's inbox hook receives it, after its signature was checked. */
+export type OctopusDelivery = {
+  /** The delivery's id: a 64-character hex digest that is the same for every resend of it. */
+  id: string;
+  /** The artifact's name in Octopus OS. */
+  artifactId: string;
+  /** The artifact's text, which the Gadget holds for approval rather than writing it straight in. */
+  text: string;
+  /** When the gatekeeper accepted the delivery, in epoch milliseconds. */
+  receivedAt: number;
+};
+
+/** The hook a Gadget passes to `OctopusSession.onDelivery`. */
+export interface OctopusInboxHook {
+  /** Called once for each Octopus OS delivery, after the user enables the hook in Connections. */
+  receiveDelivery(delivery: OctopusDelivery): Promise<void>;
+}
+
+/** The session a Gadget opens on its Octopus OS binding. */
+export interface OctopusSession {
+  /** Asks the user to enable delivery to `hook` in Connections. */
+  onDelivery(hook: RpcStub<OctopusInboxHook>): Promise<void>;
+}
